@@ -7,9 +7,9 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
+    "module": "commonjs",
     "target": "es2022",
-    "types": [],
+    "types": ["node"],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -35,16 +35,28 @@
     // Recommended Options
     "strict": true,
     "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
+    // "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "moduleResolution": "nodenext",
+    "moduleResolution": "node",
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,   
-  }
+    "skipLibCheck": true,  
+    "ignoreDeprecations": "6.0", 
+
+    "baseUrl": "./src",
+
+"paths": {
+  "@application/*": ["application/*"],
+  "@domain/*": ["domain/*"],
+  "@infrastructure/*": ["infrastructure/*"],
+  "@presentation/*": ["presentation/*"],
+  "@shared/*": ["shared/*"]
+}
+  },
+  "include": ["src"]
 }
