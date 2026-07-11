@@ -12,6 +12,7 @@ export class User extends BaseEntity {
         public profileImage?: string,
         public role:UserRole=UserRole.USER,
         public status:UserStatus=UserStatus.ACTIVE,
+        public isDeleted?:boolean,
         // public createdAt?:Date,
         // public updatedAt?:Date
     ) {
